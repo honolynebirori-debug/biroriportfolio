@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birori Honorine | Skills</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary: #facc15;
+            --primary-dark: #ca8a04;
+            --accent: #fef08a;
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8fafc;
+            --bg-tertiary: #f1f5f9;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --text-muted: #94a3b8;
+            --border: #e2e8f0;
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            --radius-sm: 6px;
+            --radius-md: 10px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-tertiary: #334155;
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --text-muted: #64748b;
+            --border: #334155;
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            transition: var(--transition);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.9);
+            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            transition: var(--transition);
+        }
+
+        [data-theme="dark"] nav {
+            background: rgba(15, 23, 42, 0.9);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            padding: 8px;
+            border-radius: var(--radius-sm);
+            transition: var(--transition);
+        }
+
+        .theme-toggle:hover {
+            background: var(--bg-tertiary);
+            color: var(--primary);
+        }
+
+        /* Page Header */
+        .page-header {
+            padding: 160px 0 80px;
+            background: linear-gradient(180deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+            letter-spacing: -1px;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Skills Overview */
+        .skills-overview {
+            padding: 80px 0;
+            background: var(--bg-primary);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+
+        .skill-category {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-xl);
+            padding: 40px 32px;
+            border: 1px solid var(--border);
+            transition: var(--transition);
+        }
+
+        .skill-category:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .skill-icon {
+            width: 72px;
+            height: 72px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+            font-size: 1.75rem;
+            color: white;
+        }
+
+        .skill-category h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .skill-category > p {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+        }
+
+        .skill-list {
+            list-style: none;
+        }
+
+        .skill-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .skill-item:last-child {
+            border-bottom: none;
+        }
+
+        .skill-name {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 500;
+        }
+
+        .skill-name i {
+            color: var(--primary);
+            width: 20px;
+        }
+
+        .skill-level {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .skill-bar {
+            width: 80px;
+            height: 6px;
+            background: var(--bg-tertiary);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .skill-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+            border-radius: 3px;
+            transition: width 1s ease-out;
+        }
+
+        /* Tools Section */
+        .tools-section {
+            padding: 80px 0;
+            background: var(--bg-secondary);
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .tool-card {
+            background: var(--bg-primary);
+            padding: 32px 24px;
+            border-radius: var(--radius-lg);
+            text-align: center;
+            border: 1px solid var(--border);
+            transition: var(--transition);
+        }
+
+        .tool-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--primary);
+        }
+
+        .tool-card i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 16px;
+        }
+
+        .tool-card h4 {
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        /* Certification Section */
+        .cert-section {
+            padding: 80px 0;
+            background: var(--bg-primary);
+        }
+
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px;
+        }
+
+        .cert-card {
+            display: flex;
+            gap: 24px;
+            background: var(--bg-secondary);
+            padding: 32px;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            transition: var(--transition);
+        }
+
+        .cert-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .cert-icon {
+            width: 64px;
+            height: 64px;
+            background: var(--bg-tertiary);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--primary);
+            flex-shrink: 0;
+        }
+
+        .cert-content h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .cert-content p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .cert-content span {
+            font-size: 0.85rem;
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        /* Footer */
+        footer {
+            padding: 32px 0;
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-text {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .tools-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+
+            .skills-grid,
+            .cert-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tools-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .skill-bar {
+                display: none;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                gap: 16px;
+                text-align: center;
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">BH.</a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="projects.html">Projects</a>
+                <a href="about.html">About</a>
+                <a href="skills.html" class="active">Skills</a>
+                <a href="contact.html">Contact</a>
+                <a href="cv.html">CV</a>
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Skills & Expertise</h1>
+            <p>A comprehensive overview of my technical skills and the technologies I work with.</p>
+        </div>
+    </section>
+
+    <!-- Skills Overview -->
+    <section class="skills-overview">
+        <div class="container">
+            <div class="skills-grid">
+                <!-- Frontend -->
+                <div class="skill-category fade-in">
+                    <div class="skill-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3>Frontend</h3>
+                    <p>Building responsive, interactive user interfaces</p>
+                    <ul class="skill-list">
+                        <li class="skill-item">
+                            <span class="skill-name"><i class="fab fa-react"></i> React</span>
+                            <span class="skill-level">
+                                <div class="skill-bar"><div class="skill-bar-fill" style="width: 95%"></div></div>
+                            </span>
+                        </li>
+                        <li class="skill-item">
+                            <span class="skill-name"><i class="fab fa-vuejs"></i> Vue.js</span>
+                            <span class="skill-level">
+                                <div class="skill-bar"><div class="skill-bar-fill" style="width: 85%"></div></div>
+                            </span>
+                        </li>
+                        <li class="skill-item">
+                            <span class="skill-name"><i class="fab fa-js"></i> JavaScript</span>
+                            <span class="skill-level">
+                                <div class="skill-bar"><div class="skill-bar-fill" style="width: 95%"></div></div>
+                            </span>
+                        </li>
+                        <li class="skill-item">
+                            <span class="skill-name"><i class="fab fa-html5"></i> HTML/CSS</span>
+                            <span class="skill-level">
+                                <div class="skill-bar"><div class="skill-bar-fill" style="width: 98%"></div></div>
+                            </span>
+                        </li>
+                        <li class="skill-item">
+                            <span class="skill-name"><i class="fab fa-sass"></i> Sass/SCSS</span>
+                            <span class="skill-level">
+                                <div class="skill-bar"><div class="skill-bar-fill" style="width: 90%"></div></div>
+                            </span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Backend -->
+                <div class="skill-category fade-in">
+                    <div class="skill-icon">
+                        <i class="fas fa-server"></i>
+                    </div>
+                    <h3>Backend</h3>
+                    <p>Creating robust server-side applications</p>
+                    <ul class="skill-list">
+                        <li class="skill-item">
+                            <span class="skill-name"><i class="fab fa-node-js"></i> Node.js</span>
+                            <span class="skill-level">
+                                <div class="skill-bar"><div class="skill-bar-fill" style="width: 92%"></div></div>
+                            </span>
+                        </li>
+                        <li class="skill-item">
+                            <span class="skill-name"><i class="fab fa-python"></i> Python</span>
+                            <span class="skill-level">
+                                <div class="skill-bar"><div class="skill-bar-fill" style="width: 88%"></div></div>
+                            </span>
+                        </li>
+                        <li class="skill-item">
+                            <span class="skill-name"><i class="fas fa-code"></i> Express</span>
+                            <span class="skill-level">
+                                <div class="skill-bar"><div class="skill-bar-fill" style="width: 90%"></div></div>
+                            </span>
+                        </li>
+                        <li class="skill-item">
+                            <span class="skill-name"><i class="fas fa-fire"></i> FastAPI</span>
+                            <span class="skill-level">
+                                <div class="skill-bar"><div class="skill-bar-fill" style="width: 80%"></div></div>
+                            </span>
+                        </li>
+                        <li class="skill-item">
+                            <span class="skill-name"><i class="fab fa-golang"></i> Go</span>
+                            <span class="skill-level">
+                                <div class="skill-bar"><div class="skill-bar-fill" style="width: 70%"></div></div>
+                            </span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Database -->
+                <div class="skill-category fade-in">
+                    <div class="skill-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <h3>Database</h3>
+                    <p>Designing and managing data systems</p>
+                    <ul class="skill-list">
+                        <li class="skill-item">
+                            <span class="skill-name"><i class="fas fa-database"></i> PostgreSQL</span>
+                            <span class="skill-level">
+                                <div class="skill-bar"><div class="skill-bar-fill" style="width: 90%"></div></div>
+                            </span>
+                        </li>
+                        <li class="skill-item">
+                            <span class="skill-name"><i class="fas fa-leaf"></i> MongoDB</span>
+                            <span class="skill-level">
+                                <div class="skill-bar"><div class="skill-bar-fill" style="width: 92%"></div></div>
+                            </span>
+                        </li>
+                        <li class="skill-item">
+                            <span class="skill-name"><i class="fas fa-memory"></i> Redis</span>
+                            <span class="skill-level">
+                                <div class="skill-bar"><div class="skill-bar-fill" style="width: 85%"></div></div>
+                            </span>
+                        </li>
+                        <li class="skill-item">
+                            <span class="skill-name"><i class="fas fa-server"></i> MySQL</span>
+                            <span class="skill-level">
+                                <div class="skill-bar"><div class="skill-bar-fill" style="width: 88%"></div></div>
+                            </span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- DevOps -->
+                <div class="skill-category fade-in">
+                    <div class="skill-icon">
+                        <i class="fas fa-cloud"></i>
+                    </div>
+                    <h3>DevOps</h3>
+                    <p>Cloud infrastructure and deployment</p>
+                    <ul class="skill-list">
+                        <li class="skill-item">
+                            <span class="skill-name"><i class="fab fa-aws"></i> AWS</span>
+                            <span class="skill-level">
+                                <div class="skill-bar"><div class="skill-bar-fill" style="width: 85%"></div></div>
+                            </span>
+                        </li>
+                        <li class="skill-item">
+                            <span class="skill-name"><i class="fab fa-docker"></i> Docker</span>
+                            <span class="skill-level">
+                                <div class="skill-bar"><div class="skill-bar-fill" style="width: 92%"></div></div>
+                            </span>
+                        </li>
+                        <li class="skill-item">
+                            <span class="skill-name"><i class="fas fa-dharmachakra"></i> Kubernetes</span>
+                            <span class="skill-level">
+                                <div class="skill-bar"><div class="skill-bar-fill" style="width: 78%"></div></div>
+                            </span>
+                        </li>
+                        <li class="skill-item">
+                            <span class="skill-name"><i class="fab fa-linux"></i> Linux</span>
+                            <span class="skill-level">
+                                <div class="skill-bar"><div class="skill-bar-fill" style="width: 88%"></div></div>
+                            </span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Tools -->
+                <div class="skill-category fade-in">
+                    <div class="skill-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3>Tools</h3>
+                    <p>Development and testing tools</p>
+                    <ul class="skill-list">
+                        <li class="skill-item">
+                            <span class="skill-name"><i class="fab fa-git-alt"></i> Git</span>
+                            <span class="skill-level">
+                                <div class="skill-bar"><div class="skill-bar-fill" style="width: 95%"></div></div>
+                            </span>
+                        </li>
+                        <li class="skill-item">
+                            <span class="skill-name"><i class="fab fa-github"></i> GitHub</span>
+                            <span class="skill-level">
+                                <div class="skill-bar"><div class="skill-bar-fill" style="width: 95%"></div></div>
+                            </span>
+                        </li>
+                        <li class="skill-item">
+                            <span class="skill-name"><i class="fab fa-jira"></i> Jira</span>
+                            <span class="skill-level">
+                                <div class="skill-bar"><div class="skill-bar-fill" style="width: 90%"></div></div>
+                            </span>
+                        </li>
+                        <li class="skill-item">
+                            <span class="skill-name"><i class="fas fa-vial"></i> Testing</span>
+                            <span class="skill-level">
+                                <div class="skill-bar"><div class="skill-bar-fill" style="width: 85%"></div></div>
+                            </span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Soft Skills -->
+                <div class="skill-category fade-in">
+                    <div class="skill-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Soft Skills</h3>
+                    <p>Essential interpersonal abilities</p>
+                    <ul class="skill-list">
+                        <li class="skill-item">
+                            <span class="skill-name"><i class="fas fa-comments"></i> Communication</span>
+                            <span class="skill-level">
+                                <div class="skill-bar"><div class="skill-bar-fill" style="width: 95%"></div></div>
+                            </span>
+                        </li>
+                        <li class="skill-item">
+                            <span class="skill-name"><i class="fas fa-lightbulb"></i> Problem Solving</span>
+                            <span class="skill-level">
+                                <div class="skill-bar"><div class="skill-bar-fill" style="width: 95%"></div></div>
+                            </span>
+                        </li>
+                        <li class="skill-item">
+                            <span class="skill-name"><i class="fas fa-clock"></i> Time Management</span>
+                            <span class="skill-level">
+                                <div class="skill-bar"><div class="skill-bar-fill" style="width: 90%"></div></div>
+                            </span>
+                        </li>
+                        <li class="skill-item">
+                            <span class="skill-name"><i class="fas fa-user-tie"></i> Leadership</span>
+                            <span class="skill-level">
+                                <div class="skill-bar"><div class="skill-bar-fill" style="width: 85%"></div></div>
+                            </span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tools Section -->
+    <section class="tools-section">
+        <div class="container">
+            <h2 class="section-title fade-in">Tools & Technologies</h2>
+            <div class="tools-grid">
+                <div class="tool-card fade-in"><i class="fab fa-vscode"></i><h4>VS Code</h4></div>
+                <div class="tool-card fade-in"><i class="fab fa-figma"></i><h4>Figma</h4></div>
+                <div class="tool-card fade-in"><i class="fab fa-npm"></i><h4>NPM</h4></div>
+                <div class="tool-card fade-in"><i class="fab fa-yarn"></i><h4>Yarn</h4></div>
+                <div class="tool-card fade-in"><i class="fab fa-aws"></i><h4>AWS</h4></div>
+                <div class="tool-card fade-in"><i class="fab fa-google-cloud"></i><h4>GCP</h4></div>
+                <div class="tool-card fade-in"><i class="fab fa-digital-ocean"></i><h4>DigitalOcean</h4></div>
+                <div class="tool-card fade-in"><i class="fab fa-vercel"></i><h4>Vercel</h4></div>
+                <div class="tool-card fade-in"><i class="fab fa-netlify"></i><h4>Netlify</h4></div>
+                <div class="tool-card fade-in"><i class="fab fa-postman"></i><h4>Postman</h4></div>
+                <div class="tool-card fade-in"><i class="fab fa-slack"></i><h4>Slack</h4></div>
+                <div class="tool-card fade-in"><i class="fab fa-trello"></i><h4>Trello</h4></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications -->
+    <section class="cert-section">
+        <div class="container">
+            <h2 class="section-title fade-in">Certifications</h2>
+            <div class="cert-grid">
+                <div class="cert-card fade-in">
+                    <div class="cert-icon"><i class="fab fa-aws"></i></div>
+                    <div class="cert-content">
+                        <h4>AWS Certified Developer</h4>
+                        <p>Amazon Web Services</p>
+                        <span>2023</span>
+                    </div>
+                </div>
+                <div class="cert-card fade-in">
+                    <div class="cert-icon"><i class="fab fa-google"></i></div>
+                    <div class="cert-content">
+                        <h4>Google Cloud Professional</h4>
+                        <p>Google Cloud Platform</p>
+                        <span>2023</span>
+                    </div>
+                </div>
+                <div class="cert-card fade-in">
+                    <div class="cert-icon"><i class="fab fa-meta"></i></div>
+                    <div class="cert-content">
+                        <h4>Meta Full-Stack Developer</h4>
+                        <p>Meta</p>
+                        <span>2022</span>
+                    </div>
+                </div>
+                <div class="cert-card fade-in">
+                    <div class="cert-icon"><i class="fas fa-certificate"></i></div>
+                    <div class="cert-content">
+                        <h4>Certified Kubernetes Admin</h4>
+                        <p>CNCF</p>
+                        <span>2022</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <p class="footer-text">© 2024 Birori Honorine. All rights reserved.</p>
+                <p class="footer-text">Built with <i class="fas fa-heart" style="color: var(--primary);"></i></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const html = document.documentElement;
+        
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme) {
+            html.setAttribute('data-theme', savedTheme);
+            updateThemeIcon(savedTheme);
+        }
+
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateThemeIcon(newTheme);
+        });
+
+        function updateThemeIcon(theme) {
+            const icon = themeToggle.querySelector('i');
+            if (theme === 'dark') {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+            } else {
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+            }
+        }
+
+        // Scroll Animation
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+
+    <!-- Live Chat Widget -->
+    <style>
+        #chat-widget-btn { position: fixed; bottom: 30px; right: 30px; width: 60px; height: 60px; background: linear-gradient(135deg, #facc15, #fef08a); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.5rem; cursor: pointer; box-shadow: 0 4px 20px rgba(37, 99, 235, 0.4); z-index: 9999; border: none; }
+        #chat-window { position: fixed; bottom: 100px; right: 30px; width: 350px; height: 450px; background: var(--bg-primary); border-radius: 16px; box-shadow: 0 10px 40px rgba(0,0,0,0.2); z-index: 9999; display: flex; flex-direction: column; border: 1px solid var(--border); }
+        .chat-hidden { display: none !important; }
+        .chat-header { background: linear-gradient(135deg, #2563eb, #3b82f6); color: white; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; }
+        .chat-messages { flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+        .chat-message { max-width: 80%; padding: 12px 16px; border-radius: 16px; }
+        .chat-message.bot { background: var(--bg-tertiary); color: var(--text-primary); align-self: flex-start; }
+        .chat-message.user { background: #2563eb; color: white; align-self: flex-end; }
+        .chat-input { padding: 16px; border-top: 1px solid var(--border); display: flex; gap: 10px; }
+        .chat-input input { flex: 1; padding: 12px; border: 1px solid var(--border); border-radius: 24px; background: var(--bg-secondary); color: var(--text-primary); }
+        .chat-input button { width: 44px; height: 44px; background: #2563eb; border: none; border-radius: 50%; color: white; cursor: pointer; }
+    </style>
+    <div id="chat-widget-btn" onclick="toggleChat()"><i class="fas fa-comments"></i></div>
+    <div id="chat-window" class="chat-hidden">
+        <div class="chat-header"><span>Live Chat</span><button onclick="toggleChat()"><i class="fas fa-times"></i></button></div>
+        <div class="chat-messages" id="cm"><div class="chat-message bot">Hi! Ask about my skills.</div></div>
+        <div class="chat-input"><input id="ci" placeholder="Type..." onkeypress="if(event.key==='Enter')sm()"><button onclick="sm()"><i class="fas fa-paper-plane"></i></button></div>
+    </div>
+    <script>
+        function toggleChat(){document.getElementById('chat-window').classList.toggle('chat-hidden');}
+        async function sm() {
+            const i = document.getElementById('ci');
+            const m = i.value.trim();
+            if(m) {
+                const d = document.getElementById('cm');
+                const u = document.createElement('div');
+                u.className = 'chat-message user';
+                u.textContent = m;
+                d.appendChild(u);
+                i.value = '';
+                d.scrollTop = d.scrollHeight;
+                
+                const t = document.createElement('div');
+                t.className = 'chat-message bot';
+                t.textContent = 'Typing...';
+                d.appendChild(t);
+
+                try {
+                    const response = await fetch('/api/chat', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ message: m })
+                    });
+                    const data = await response.json();
+                    t.remove();
+                    const b = document.createElement('div');
+                    b.className = 'chat-message bot';
+                    b.textContent = data.response || 'Thanks for your message!';
+                    d.appendChild(b);
+                    d.scrollTop = d.scrollHeight;
+                } catch (e) {
+                    t.remove();
+                    const b = document.createElement('div');
+                    b.className = 'chat-message bot';
+                    b.textContent = 'Sorry, please try again later.';
+                    d.appendChild(b);
+                }
+            }
+        }
+    </script>
+</body>
+</html>

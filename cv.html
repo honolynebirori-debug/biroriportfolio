@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birori Honorine | CV</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary: #facc15;
+            --primary-dark: #ca8a04;
+            --accent: #fef08a;
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8fafc;
+            --bg-tertiary: #f1f5f9;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --text-muted: #94a3b8;
+            --border: #e2e8f0;
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            --radius-sm: 6px;
+            --radius-md: 10px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-tertiary: #334155;
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --text-muted: #64748b;
+            --border: #334155;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; background: var(--bg-primary); color: var(--text-primary); line-height: 1.6; transition: var(--transition); }
+
+        .container { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+
+        /* Navigation */
+        nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; background: rgba(255,255,255,0.9); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+        [data-theme="dark"] nav { background: rgba(15,23,42,0.9); }
+        .nav-container { max-width: 1200px; margin: 0 auto; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; }
+        .nav-logo { font-size: 1.5rem; font-weight: 800; color: var(--primary); text-decoration: none; }
+        .nav-links { display: flex; gap: 40px; align-items: center; }
+        .nav-links a { color: var(--text-secondary); text-decoration: none; font-weight: 500; transition: var(--transition); position: relative; }
+        .nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: var(--primary); transition: var(--transition); }
+        .nav-links a:hover, .nav-links a.active { color: var(--primary); }
+        .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+        .theme-toggle { background: none; border: none; cursor: pointer; color: var(--text-secondary); font-size: 1.1rem; padding: 8px; border-radius: var(--radius-sm); transition: var(--transition); }
+        .theme-toggle:hover { background: var(--bg-tertiary); color: var(--primary); }
+
+        /* CV Header */
+        .cv-header { padding: 120px 0 60px; background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-primary) 100%); text-align: center; }
+        .cv-header-content { display: flex; align-items: center; justify-content: center; gap: 32px; flex-wrap: wrap; }
+        .cv-avatar { width: 150px; height: 150px; border-radius: 50%; object-fit: cover; border: 4px solid var(--primary); box-shadow: var(--shadow-lg); }
+        .cv-name-section h1 { font-size: 3rem; font-weight: 800; margin-bottom: 8px; }
+        .cv-title { font-size: 1.25rem; color: var(--primary); font-weight: 600; margin-bottom: 16px; }
+        .cv-contact-info { display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; }
+        .cv-contact-item { display: flex; align-items: center; gap: 8px; color: var(--text-secondary); font-size: 0.95rem; }
+        .cv-contact-item i { color: var(--primary); }
+
+        /* CV Actions */
+        .cv-actions { padding: 24px 0; text-align: center; background: var(--bg-secondary); border-bottom: 1px solid var(--border); }
+        .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 28px; border-radius: var(--radius-md); font-weight: 600; font-size: 1rem; text-decoration: none; transition: var(--transition); cursor: pointer; border: none; }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); }
+        .btn-secondary { background: var(--bg-tertiary); color: var(--text-primary); border: 1px solid var(--border); }
+        .btn-secondary:hover { background: var(--border); transform: translateY(-2px); }
+
+        /* CV Content */
+        .cv-content { padding: 60px 0; }
+        .cv-section { margin-bottom: 48px; }
+        .cv-section-title { font-size: 1.5rem; font-weight: 700; margin-bottom: 24px; padding-bottom: 12px; border-bottom: 2px solid var(--primary); display: flex; align-items: center; gap: 12px; }
+        .cv-section-title i { color: var(--primary); }
+
+        /* Summary */
+        .cv-summary { background: var(--bg-secondary); padding: 32px; border-radius: var(--radius-lg); border: 1px solid var(--border); }
+        .cv-summary p { color: var(--text-secondary); line-height: 1.8; font-size: 1.05rem; }
+
+        /* Experience & Education */
+        .cv-timeline { position: relative; padding-left: 32px; }
+        .cv-timeline::before { content: ''; position: absolute; left: 8px; top: 0; bottom: 0; width: 2px; background: var(--border); }
+        .cv-timeline-item { position: relative; margin-bottom: 32px; }
+        .cv-timeline-item::before { content: ''; position: absolute; left: -28px; top: 4px; width: 12px; height: 12px; border-radius: 50%; background: var(--primary); border: 3px solid var(--bg-primary); }
+        .cv-timeline-date { font-size: 0.85rem; color: var(--primary); font-weight: 600; margin-bottom: 4px; }
+        .cv-timeline-title { font-size: 1.2rem; font-weight: 700; margin-bottom: 4px; }
+        .cv-timeline-company { font-size: 1rem; color: var(--text-muted); margin-bottom: 12px; }
+        .cv-timeline-description { color: var(--text-secondary); font-size: 0.95rem; }
+
+        /* Skills */
+        .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+        .skill-tag { background: var(--bg-secondary); padding: 12px 20px; border-radius: var(--radius-md); border: 1px solid var(--border); text-align: center; font-weight: 500; }
+
+        /* Languages */
+        .languages-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+        .language-item { background: var(--bg-secondary); padding: 20px; border-radius: var(--radius-md); border: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+        .language-name { font-weight: 600; }
+        .language-level { color: var(--text-muted); font-size: 0.9rem; }
+
+        /* Print Styles */
+        @media print {
+            nav, .cv-actions { display: none; }
+            .cv-header { padding: 40px 0; }
+            body { background: white; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .cv-name-section h1 { font-size: 2rem; }
+            .skills-grid, .languages-grid { grid-template-columns: 1fr; }
+            .cv-contact-info { flex-direction: column; gap: 12px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">BH.</a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="projects.html">Projects</a>
+                <a href="about.html">About</a>
+                <a href="skills.html">Skills</a>
+                <a href="contact.html">Contact</a>
+                <a href="cv.html" class="active">CV</a>
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode"><i class="fas fa-moon"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CV Header -->
+    <section class="cv-header">
+        <div class="container">
+            <div class="cv-header-content">
+                <img src="images/profile.jpg" alt="Birori Honorine" class="cv-avatar" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 400%22%3E%3Crect fill=%22%23e2e8f0%22 width=%22400%22 height=%22400%22/%3E%3Ccircle cx=%22200%22 cy=%22140%22 r=%2280%22 fill=%22%2394a3b8%22/%3E%3Cellipse cx=%22200%22 cy=%22340%22 rx=%2290%22 ry=%2280%22 fill=%22%2394a3b8%22/%3E%3C/svg%3E'">
+                <div class="cv-name-section">
+                    <h1>Birori Honorine</h1>
+                    <p class="cv-title">Full-Stack Developer & Software Engineer</p>
+                    <div class="cv-contact-info">
+                        <span class="cv-contact-item"><i class="fas fa-phone"></i> +250796040029</span>
+                        <span class="cv-contact-item"><i class="fas fa-envelope"></i> honolynebirori@gmail.com</span>
+                        <span class="cv-contact-item"><i class="fas fa-map-marker"></i> Rwanda</span>
+                        <span class="cv-contact-item"><i class="fas fa-calendar"></i> 18 years old</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CV Actions -->
+    <div class="cv-actions">
+        <div class="container">
+            <p style="margin-bottom: 12px; color: var(--text-muted); font-size: 0.9rem;"><i class="fas fa-heart"></i> <a href="#" onclick="alert(); return false;" style="color: var(--primary); text-decoration: none; font-weight: bold; cursor: pointer;">Made by DODOCE NDATIMANA</a></p>
+            <a href="download-cv.html" download="Birori_Honorine_CV.html" class="btn btn-primary"><i class="fas fa-download"></i> Download CV</a>
+            <a href="contact.html" class="btn btn-secondary"><i class="fas fa-paper-plane"></i> Contact Me</a>
+        </div>
+    </div>
+
+    <!-- CV Content -->
+    <section class="cv-content">
+        <div class="container">
+            <!-- Summary -->
+            <div class="cv-section">
+                <h2 class="cv-section-title"><i class="fas fa-user"></i> Profile Summary</h2>
+                <div class="cv-summary">
+                    <p>Passionate Full-Stack Developer with expertise in building scalable web applications and clean code solutions. I transform ideas into elegant, efficient digital experiences that drive business growth. Currently expanding skills in modern web technologies and seeking opportunities to contribute to innovative projects.</p>
+                </div>
+            </div>
+
+            <!-- Skills -->
+            <div class="cv-section">
+                <h2 class="cv-section-title"><i class="fas fa-code"></i> Technical Skills</h2>
+                <div class="skills-grid">
+                    <div class="skill-tag">HTML/CSS</div>
+                    <div class="skill-tag">JavaScript</div>
+                    <div class="skill-tag">React</div>
+                    <div class="skill-tag">Node.js</div>
+                    <div class="skill-tag">Python</div>
+                    <div class="skill-tag">Database Design</div>
+                    <div class="skill-tag">API Development</div>
+                    <div class="skill-tag">Git</div>
+                    <div class="skill-tag">Web Development</div>
+                </div>
+            </div>
+
+            <!-- Education -->
+            <div class="cv-section">
+                <h2 class="cv-section-title"><i class="fas fa-graduation-cap"></i> Education</h2>
+                <div class="cv-timeline">
+                    <div class="cv-timeline-item">
+                        <div class="cv-timeline-date">Present</div>
+                        <h3 class="cv-timeline-title">Software Development</h3>
+                        <p class="cv-timeline-company">Technical Education</p>
+                        <p class="cv-timeline-description">Currently studying software development, focusing on full-stack technologies and modern web development practices.</p>
+                    </div>
+                    <div class="cv-timeline-item">
+                        <div class="cv-timeline-date">Previous</div>
+                        <h3 class="cv-timeline-title">Secondary Education</h3>
+                        <p class="cv-timeline-company">School</p>
+                        <p class="cv-timeline-description">Completed secondary education with a focus on sciences and technology.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Languages -->
+            <div class="cv-section">
+                <h2 class="cv-section-title"><i class="fas fa-language"></i> Languages</h2>
+                <div class="languages-grid">
+                    <div class="language-item">
+                        <span class="language-name">English</span>
+                        <span class="language-level">Fluent</span>
+                    </div>
+                    <div class="language-item">
+                        <span class="language-name">Kinyarwanda</span>
+                        <span class="language-level">Native</span>
+                    </div>
+                    <div class="language-item">
+                        <span class="language-name">French</span>
+                        <span class="language-level">Intermediate</span>
+                    </div>
+                    <div class="language-item">
+                        <span class="language-name">Swahili</span>
+                        <span class="language-level">Conversational</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Personal Info -->
+            <div class="cv-section">
+                <h2 class="cv-section-title"><i class="fas fa-id-card"></i> Personal Information</h2>
+                <div class="cv-summary">
+                    <p><strong>Full Name:</strong> BIRORI Honorine<br>
+                    <strong>Age:</strong> 18 years old<br>
+                    <strong>Phone:</strong> +250 796040029<br>
+                    <strong>Location:</strong> Rwanda<br>
+                    <strong>Availability:</strong> Open to freelance opportunities and internships</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const html = document.documentElement;
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme) { html.setAttribute('data-theme', savedTheme); updateThemeIcon(savedTheme); }
+        themeToggle.addEventListener('click', () => { const currentTheme = html.getAttribute('data-theme'); const newTheme = currentTheme === 'dark' ? 'light' : 'dark'; html.setAttribute('data-theme', newTheme); localStorage.setItem('theme', newTheme); updateThemeIcon(newTheme); });
+        function updateThemeIcon(theme) { const icon = themeToggle.querySelector('i'); icon.className = theme === 'dark' ? 'fas fa-sun' : 'fas fa-moon'; }
+    </script>
+</body>
+</html>
